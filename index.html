@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXOR — Editare Video Premium</title>
+  <meta name="description" content="LUXOR este un studio premium de editare video axat pe conținut de calitate: reels, vloguri, promoționale și editări cinematice." />
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  FONTURI — schimbă ușor linkul de mai jos  -->
+  <!-- ═══════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">LUXOR</div>
+    <ul class="nav__links">
+      <li><a href="#about">Despre</a></li>
+      <li><a href="#services">Servicii</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      Hai să colaborăm
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════ -->
+  <section class="hero" id="home">
+
+    <!-- Fundal liquid glass — nu modifica -->
+    <div class="hero__bg">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+      <div class="hero__blob hero__blob--3"></div>
+      <div class="hero__grid"></div>
+    </div>
+
+    <div class="hero__content">
+
+      <!-- ══════════════════════════════════
+           LOGO IMAGE
+           Înlocuiește fișierul: assets/hero-logo.png
+           Dimensiunile recomandate: min 800×400 px, fundal transparent (PNG)
+      ══════════════════════════════════ -->
+      <div class="hero__logo-wrap">
+        <img
+          src="assets/hero-logo.png"
+          alt="LUXOR Logo"
+          class="hero__logo-img"
+          onerror="this.style.display='none'; document.getElementById('hero-text-fallback').style.display='block';"
+        />
+        <!-- Fallback text — vizibil doar dacă imaginea lipsește -->
+        <div class="hero__logo-fallback" id="hero-text-fallback">LUXOR</div>
+      </div>
+
+      <!-- Tagline sub logo -->
+      <p class="hero__tagline">Editare video premium</p>
+
+      <!-- Scroll indicator -->
+      <div class="hero__scroll">
+        <span></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 1 — DESPRE LUXOR
+  ════════════════════════════════════════ -->
+  <section class="section about" id="about">
+    <div class="container">
+
+      <div class="section__label reveal">Studio</div>
+
+      <div class="about__grid">
+        <div class="about__heading reveal">
+          <h2>Fiecare cadru,<br /><em>o decizie.</em></h2>
+        </div>
+        <div class="about__body reveal">
+          <p>
+            LUXOR nu este doar un serviciu de editare — este o viziune. Lucrăm
+            cu branduri și creatori care înțeleg că detaliile contează, că ritmul
+            unui cut și tonul unei culori pot transforma conținut obișnuit în artă.
+          </p>
+          <p>
+            Fiecare proiect este tratat individual, cu răbdare, precizie și o
+            estetică rafinată care reflectă identitatea ta autentică.
+          </p>
+          <div class="about__stats">
+            <div class="stat">
+              <span class="stat__number">100+</span>
+              <span class="stat__label">Proiecte livrate</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number">48h</span>
+              <span class="stat__label">Timp mediu de livrare</span>
+            </div>
+            <div class="stat">
+              <span class="stat__number">∞</span>
+              <span class="stat__label">Atenție la detalii</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Separator linie -->
+  <div class="divider"><span></span></div>
+
+  <!-- ════════════════════════════════════════
+       SECTION 2 — SERVICII
+  ════════════════════════════════════════ -->
+  <section class="section services" id="services">
+    <div class="container">
+
+      <div class="section__label reveal">Servicii</div>
+      <h2 class="section__title reveal">Ce oferim</h2>
+
+      <div class="services__grid">
+
+        <!-- ─── SERVICE CARD — modifică textul liber ─── -->
+        <div class="service-card reveal">
+          <div class="service-card__num">01</div>
+          <h3 class="service-card__title">Reels &amp; Short-Form</h3>
+          <p class="service-card__desc">
+            Conținut vertical conceput pentru impact maxim în primele 3 secunde.
+            Ritm, muzică și tranziții calibrate perfect pentru Instagram &amp; TikTok.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__num">02</div>
+          <h3 class="service-card__title">Vloguri</h3>
+          <p class="service-card__desc">
+            Editare narativă fluentă care păstrează autenticitatea vocii tale și
+            transformă footage-ul brut în povești captivante.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__num">03</div>
+          <h3 class="service-card__title">Videoclipuri Promoționale</h3>
+          <p class="service-card__desc">
+            Producție vizuală ce comunică valoarea brandului tău cu eleganță și
+            claritate — pentru site, ads sau prezentări corporate.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__num">04</div>
+          <h3 class="service-card__title">Content Social Media</h3>
+          <p class="service-card__desc">
+            Pachete video consecvente vizual care construiesc un feed coerent și
+            o prezență digitală memorabilă pe termen lung.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__num">05</div>
+          <h3 class="service-card__title">Editare Cinematică</h3>
+          <p class="service-card__desc">
+            Color grading cinematic, muzică selectată cu grijă și montaj artistic
+            pentru videoclipuri care lasă o impresie profundă.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 3 — CONTACT
+  ════════════════════════════════════════ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+
+      <div class="contact__inner reveal">
+        <div class="section__label">Contact</div>
+        <h2 class="contact__title">Să creăm ceva<br /><em>remarcabil</em> împreună.</h2>
+        <p class="contact__sub">
+          Scrie-ne pe Telegram și vom răspunde în cel mai scurt timp posibil.
+        </p>
+
+        <!-- ══ BUTON CONTACT — modifică link-ul Telegram ══ -->
+        <a
+          href="https://t.me/luxors2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact__btn"
+        >
+          <span>@luxors2</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">LUXOR</span>
+      <span class="footer__copy">© 2025 LUXOR Studio. Toate drepturile rezervate.</span>
+      <a href="https://t.me/luxors2" target="_blank" rel="noopener" class="footer__link">Telegram</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

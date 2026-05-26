@@ -1,0 +1,725 @@
+/* ═══════════════════════════════════════════════════════════
+   LUXOR — style.css
+   Studio premium de editare video
+   
+   Structură:
+   1. CSS Variables (modifică culorile/fonturile ușor)
+   2. Reset & Base
+   3. Cursor custom
+   4. Navigation
+   5. Hero Section
+   6. Section Base Styles
+   7. About
+   8. Divider
+   9. Services
+   10. Portfolio
+   11. Contact
+   12. Footer
+   13. Reveal Animations
+   14. Responsive
+═══════════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────────
+   1. CSS VARIABLES
+   Modifică aici pentru a schimba tema globală
+───────────────────────────────────────────── */
+:root {
+  /* Culori principale */
+  --color-bg:        #f8f7f5;        /* fundal pagină */
+  --color-surface:   #ffffff;        /* carduri / suprafețe */
+  --color-border:    rgba(0,0,0,0.07);
+  --color-text:      #1a1a1a;        /* text principal */
+  --color-text-muted:#8a8a8a;        /* text secundar */
+  --color-accent:    #1a1a1a;        /* accent (butoane, highlights) */
+
+  /* Blob colors — liquid glass */
+  --blob-1: rgba(210,208,203,0.55);
+  --blob-2: rgba(230,228,222,0.45);
+  --blob-3: rgba(245,243,238,0.6);
+
+  /* Fonturi */
+  --font-display: 'Cormorant Garamond', Georgia, serif;   /* titluri */
+  --font-body:    'Jost', 'Helvetica Neue', sans-serif;   /* text curent */
+
+  /* Spacing */
+  --section-gap: 140px;
+  --container-max: 1160px;
+  --radius: 4px;
+
+  /* Tranziții */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* ─────────────────────────────────────────────
+   2. RESET & BASE
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.75;
+  cursor: none; /* cursor custom activ */
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Container centrat */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+
+/* ─────────────────────────────────────────────
+   3. CURSOR CUSTOM
+───────────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 10px; height: 10px;
+  background: var(--color-text);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease),
+              height 0.3s var(--ease),
+              opacity 0.3s var(--ease);
+  mix-blend-mode: difference;
+}
+
+.cursor--expanded {
+  width: 40px;
+  height: 40px;
+  opacity: 0.15;
+}
+
+
+/* ─────────────────────────────────────────────
+   4. NAVIGATION
+───────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 72px;
+  background: rgba(248, 247, 245, 0.85);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+/* Clasă adăugată via JS la scroll */
+.nav--scrolled {
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 1px 24px rgba(0,0,0,0.04);
+}
+
+/* Logo nav */
+.nav__logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Linkuri */
+.nav__links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav__links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color 0.25s var(--ease);
+  font-weight: 300;
+}
+
+.nav__links a:hover {
+  color: var(--color-text);
+}
+
+/* CTA button */
+.nav__cta {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: none;
+  padding: 10px 24px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: none;
+  border-radius: var(--radius);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.nav__cta:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+
+/* ─────────────────────────────────────────────
+   5. HERO SECTION
+───────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ── Fundal cu blobs liquid glass ── */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  animation: blobFadeIn 2.5s var(--ease) forwards;
+}
+
+.hero__blob--1 {
+  width: 600px; height: 500px;
+  top: -10%; left: -8%;
+  background: var(--blob-1);
+  animation-delay: 0.2s;
+  animation-name: blobFloat1;
+  animation-duration: 20s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.hero__blob--2 {
+  width: 500px; height: 500px;
+  bottom: -10%; right: -5%;
+  background: var(--blob-2);
+  animation-name: blobFloat2;
+  animation-duration: 25s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0.5s;
+}
+
+.hero__blob--3 {
+  width: 400px; height: 400px;
+  top: 30%; left: 55%;
+  background: var(--blob-3);
+  animation-name: blobFloat3;
+  animation-duration: 18s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0.8s;
+}
+
+/* Grid subtil */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* ── Conținut hero ── */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ── Logo imagine (principala) ── */
+.hero__logo-wrap {
+  animation: heroFade 1.6s var(--ease) 0.3s both, heroFloat 6s ease-in-out 2s infinite;
+}
+
+.hero__logo-img {
+  max-width: min(560px, 70vw);   /* responsiv automat */
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.08));
+}
+
+/* Fallback text când imaginea lipsește */
+.hero__logo-fallback {
+  display: none;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 12rem);
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* ── Tagline ── */
+.hero__tagline {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  animation: heroFade 1.6s var(--ease) 0.9s both;
+  font-weight: 300;
+}
+
+/* ── Scroll indicator ── */
+.hero__scroll {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: heroFade 1.6s var(--ease) 1.5s both;
+}
+
+.hero__scroll span {
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--color-text-muted));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ── Keyframes hero ── */
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes blobFloat1 {
+  0%  { opacity: 0; transform: translate(0, 0) scale(1); }
+  10% { opacity: 1; }
+  50% { transform: translate(30px, 20px) scale(1.05); opacity: 1; }
+  100%{ transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes blobFloat2 {
+  0%  { opacity: 0; transform: translate(0, 0) scale(1); }
+  10% { opacity: 1; }
+  50% { transform: translate(-20px, -30px) scale(1.08); opacity: 1; }
+  100%{ transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes blobFloat3 {
+  0%  { opacity: 0; transform: translate(0, 0) scale(1); }
+  10% { opacity: 1; }
+  50% { transform: translate(15px, 25px) scale(0.95); opacity: 1; }
+  100%{ transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.15); }
+}
+
+
+/* ─────────────────────────────────────────────
+   6. SECTION BASE
+───────────────────────────────────────────── */
+.section {
+  padding: var(--section-gap) 0;
+}
+
+/* Etichetă mică (ex: "Studio", "Servicii") */
+.section__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* Titlu secțiune */
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 72px;
+  color: var(--color-text);
+}
+
+.section__title em {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   7. ABOUT
+───────────────────────────────────────────── */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about__heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.about__heading h2 em {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.about__body p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+
+.about__stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.stat__number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+
+/* ─────────────────────────────────────────────
+   8. DIVIDER
+───────────────────────────────────────────── */
+.divider {
+  padding: 0 40px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.divider span {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border) 20%, var(--color-border) 80%, transparent);
+}
+
+
+/* ─────────────────────────────────────────────
+   9. SERVICES
+───────────────────────────────────────────── */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.service-card {
+  padding: 40px 36px;
+  border: 1px solid var(--color-border);
+  margin: -1px 0 0 -1px; /* grid collapse border */
+  background: var(--color-surface);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  cursor: default;
+}
+
+.service-card:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  z-index: 1;
+  position: relative;
+}
+
+.service-card__num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.service-card__desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+
+
+/* ─────────────────────────────────────────────
+   11. CONTACT
+───────────────────────────────────────────── */
+.contact {
+  background: var(--color-text);
+  padding: var(--section-gap) 0;
+}
+
+.contact .section__label {
+  color: rgba(255,255,255,0.3);
+}
+
+.contact__inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.contact__title em {
+  font-style: italic;
+  color: rgba(255,255,255,0.45);
+}
+
+.contact__sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.05em;
+  max-width: 380px;
+  line-height: 1.7;
+}
+
+/* Buton Telegram */
+.contact__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 18px 36px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 300;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  cursor: none;
+}
+
+.contact__btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-2px);
+}
+
+.contact__btn svg {
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.contact__btn:hover svg {
+  transform: translateX(4px);
+}
+
+
+/* ─────────────────────────────────────────────
+   12. FOOTER
+───────────────────────────────────────────── */
+.footer {
+  background: var(--color-text);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 28px 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.6);
+}
+
+.footer__copy {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.25);
+}
+
+.footer__link {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.25s var(--ease);
+}
+
+.footer__link:hover {
+  color: rgba(255,255,255,0.8);
+}
+
+
+/* ─────────────────────────────────────────────
+   13. REVEAL ANIMATIONS (scroll)
+───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay în cascadă pentru grile */
+.service-card.is-visible:nth-child(2) { transition-delay: 0.08s; }
+.service-card.is-visible:nth-child(3) { transition-delay: 0.16s; }
+.service-card.is-visible:nth-child(4) { transition-delay: 0.24s; }
+.service-card.is-visible:nth-child(5) { transition-delay: 0.32s; }
+
+.portfolio__item.is-visible:nth-child(2) { transition-delay: 0.07s; }
+.portfolio__item.is-visible:nth-child(3) { transition-delay: 0.14s; }
+.portfolio__item.is-visible:nth-child(4) { transition-delay: 0.21s; }
+.portfolio__item.is-visible:nth-child(5) { transition-delay: 0.28s; }
+
+.stat:nth-child(2) { transition-delay: 0.1s; }
+.stat:nth-child(3) { transition-delay: 0.2s; }
+
+
+/* ─────────────────────────────────────────────
+   14. RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-gap: 90px;
+  }
+
+  .container { padding: 0 24px; }
+  .divider   { padding: 0 24px; }
+
+  /* Nav mobile */
+  .nav { padding: 0 24px; }
+  .nav__links { display: none; }
+  .nav__cta { font-size: 0.65rem; padding: 8px 18px; }
+
+  /* Hero */
+  .hero__logo-img { max-width: 85vw; }
+
+  /* About */
+  .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  .about__stats { gap: 28px; }
+
+  /* Services */
+  .services__grid { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer__inner { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero__scroll { display: none; }
+  .about__stats { flex-direction: column; gap: 20px; }
+}
